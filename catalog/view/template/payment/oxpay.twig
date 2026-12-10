@@ -1,0 +1,36 @@
+<fieldset>
+  <legend>{{ heading_title }}</legend>
+  <p>{{ text_description }}</p>
+  <div id="oxpay-error" class="alert alert-danger d-none"></div>
+  <div class="text-end">
+    <button type="button" id="button-confirm-oxpay" class="btn btn-primary">{{ button_confirm }}</button>
+  </div>
+</fieldset>
+<script type="text/javascript"><!--
+$('#button-confirm-oxpay').on('click', function () {
+    var $btn = $(this);
+    var $err = $('#oxpay-error');
+    $err.addClass('d-none').text('');
+
+    $.ajax({
+        url: '{{ confirm_url }}',
+        dataType: 'json',
+        beforeSend: function () {
+            $btn.button('loading');
+        },
+        complete: function () {
+            $btn.button('reset');
+        },
+        success: function (json) {
+            if (json.error) {
+                $err.removeClass('d-none').text(json.error);
+            } else if (json.redirect) {
+                window.location.href = json.redirect;
+            }
+        },
+        error: function (xhr, ajaxOptions, thrownError) {
+            $err.removeClass('d-none').text(thrownError || 'Unable to connect to OxPay.');
+        }
+    });
+});
+//--></script>

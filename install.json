@@ -1,0 +1,8 @@
+{
+  "name": "OxPay Crypto Payment Gateway",
+  "description": "Accept USDT (TRC-20, TON, BEP-20, Polygon, Arbitrum, Base, ERC-20), USDC, TON, SOL, and BTC in OpenCart 4 via OxPay (Non-Custodial Direct Wallet or Custodial Vault).",
+  "code": "oxpay",
+  "version": "1.0.0",
+  "author": "OxWallet / OxLabs",
+  "link": "https://oxwallet.app/oxpay"
+}
